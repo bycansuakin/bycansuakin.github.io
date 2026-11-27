@@ -48,6 +48,8 @@ em{font-style:italic;color:var(--olive)}
 .sound[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{0%,100%{height:3px}50%{height:11px}}
 .hero-media{top:calc(-1 * var(--lift,0px));height:calc(100% + var(--lift,0px))}
+.hero-media.fit{object-fit:contain;top:40px;height:calc(100% - var(--below,0px) - 260px)}
+.hero-ambient{filter:blur(28px) brightness(.85) saturate(1.1);transform:scale(1.15)}
 
 .wrap{padding:0 var(--pad)}
 .eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
@@ -468,12 +470,20 @@ const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
 const edge=['#878a7e','#6064a5','#7c829d','#000000'];
 // Bulb Party is a small landscape clip: on a portrait phone it gets cropped and zoomed ~4x and
 // its compression shows. Phones in portrait start with the square loops instead.
+// Bulb Party is a landscape clip. On a portrait phone, "cover" would crop and zoom it ~4x, so there it
+// plays full-width ("contain") over a blurred, moving copy of itself that fills the screen.
+const bulb=media[0]; let ambient=null;
 if(matchMedia('(orientation: portrait)').matches){
-  const b=media.shift(); names.shift(); edge.shift();
-  b.pause(); b.removeAttribute('autoplay'); b.remove();
-  media[0].classList.add('active'); media[0].preload='auto';
-  document.getElementById('heroCap').textContent=names[0];
+  bulb.classList.add('fit');
+  ambient=bulb.cloneNode(true);
+  ambient.className='hero-media hero-ambient active'; ambient.removeAttribute('style');
+  bulb.before(ambient);
 }
+const syncAmbient=()=>{ if(!ambient) return;
+  const show=media[i]===bulb; ambient.classList.toggle('active',show);
+  if(show){ ambient.currentTime=bulb.currentTime||0; const p=ambient.play(); if(p)p.catch(()=>{}); }
+  else setTimeout(()=>ambient.pause(),1300);
+};
 const themeMeta=document.querySelector('meta[name=theme-color]');
 const tint=()=>{
   const c=scrollY<innerHeight*0.6?edge[i]:'#efede7';
@@ -486,17 +496,17 @@ let i=0;
 media.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');});
 const play=v=>{v.preload='auto';const p=v.play();if(p)p.catch(()=>{});};
 // iOS Low Power Mode blocks autoplay; start on the first touch or scroll instead.
-const kick=()=>{play(media[i]);};
+const kick=()=>{play(media[i]); if(ambient&&media[i]===bulb) play(ambient);};
 ['touchstart','pointerdown','scroll'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)play(media[i]);});
 tint();
 if(!reduce){
-  play(media[0]);
+  play(media[0]); if(ambient) play(ambient);
   setInterval(()=>{
     const prev=media[i]; i=(i+1)%media.length; const next=media[i];
     play(next); next.classList.add('active'); prev.classList.remove('active');
     setTimeout(()=>prev.pause(),1300);
-    cap.textContent=names[i]; tint();
+    cap.textContent=names[i]; tint(); syncAmbient();
   },7000);
 }
 
