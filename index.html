@@ -70,8 +70,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .hero-full{position:relative;height:100vh;height:calc(100lvh + env(safe-area-inset-bottom));min-height:560px;overflow:hidden;background:var(--dark);color:#f3f1ea}
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) 50%;opacity:0;transition:opacity 1.2s ease}
 .hero-media.active{opacity:1}
-.hero-media{transform:translateY(calc(-.5 * var(--below,0px)))}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
+.hero-media{transform:translateY(calc(-.5 * var(--below,0px)));height:calc(100% + .5 * var(--below,0px))}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,28,.28) 0%,rgba(20,18,28,0) 22%,rgba(20,18,28,0) 42%,rgba(20,18,28,.45) 62%,rgba(20,18,28,.78) 100%),radial-gradient(120% 60% at 0% 85%,rgba(20,18,28,.35),rgba(20,18,28,0) 70%)}
+.hero-text h1,.hero-text .lead{text-shadow:0 1px 24px rgba(20,18,28,.35)}
 .hero-text{position:absolute;left:0;right:0;bottom:calc(var(--below,0px) + clamp(48px,9svh,120px))}
 .hero-text .eyebrow{color:#d6deb8}
 .hero-text h1{font-size:clamp(64px,12vw,176px);margin:10px 0 12px}
@@ -481,8 +482,13 @@ let i=0;
 media.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');});
 const play=v=>{v.preload='auto';const p=v.play();if(p)p.catch(()=>{});};
 // iOS Low Power Mode blocks autoplay; start on the first touch or scroll instead.
-const kick=()=>{play(media[i]); if(ambient&&media[i]===bulb) play(ambient);};
-['touchstart','pointerdown','scroll'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));
+let unlocked=false;
+const kick=()=>{
+  play(media[i]);
+  if(unlocked) return; unlocked=true;
+  media.forEach(v=>{ if(v===media[i]) return; v.preload='auto'; const p=v.play(); if(p) p.then(()=>{ if(v!==media[i]) v.pause(); }).catch(()=>{}); });
+};
+['touchstart','touchend','pointerdown','click','scroll'].forEach(e=>addEventListener(e,kick,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)play(media[i]);});
 tint();
 if(!reduce){
