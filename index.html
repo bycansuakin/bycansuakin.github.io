@@ -23,7 +23,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html,body{background:var(--dark)}
+html{background:#878a7e;transition:background-color 1.2s ease}
+body{background:transparent}
 body{color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
@@ -451,6 +452,15 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 // Hero: cycle through the loops every 7s. Works with videos or, until they're added, the poster images.
 const media=[...document.querySelectorAll('.hero-media')];
 const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
+// Colour of each video's top edge (with the hero's shade applied). Safari paints its status-bar
+// area from the page background, so this makes the bar blend into whichever loop is playing.
+const edge=['#878a7e','#6064a5','#7c829d','#000000'];
+const themeMeta=document.querySelector('meta[name=theme-color]');
+const tint=()=>{
+  const c=scrollY<innerHeight*0.6?edge[i]:'#efede7';
+  document.documentElement.style.backgroundColor=c; if(themeMeta) themeMeta.content=c;
+};
+addEventListener('scroll',()=>tint(),{passive:true});
 const cap=document.getElementById('heroCap');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let i=0;
@@ -460,13 +470,14 @@ const play=v=>{v.preload='auto';const p=v.play();if(p)p.catch(()=>{});};
 const kick=()=>{play(media[i]);};
 ['touchstart','pointerdown','scroll'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)play(media[i]);});
+tint();
 if(!reduce){
   play(media[0]);
   setInterval(()=>{
     const prev=media[i]; i=(i+1)%media.length; const next=media[i];
     play(next); next.classList.add('active'); prev.classList.remove('active');
     setTimeout(()=>prev.pause(),1300);
-    cap.textContent=names[i];
+    cap.textContent=names[i]; tint();
   },7000);
 }
 </script>
