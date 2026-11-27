@@ -39,6 +39,15 @@ em{font-style:italic;color:var(--olive)}
 .nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;font-size:13px}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
+.sound{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.nav.on-hero:not(.scrolled) .sound{color:rgba(243,241,234,.85)}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.bars i{width:2px;height:3px;background:currentColor;border-radius:1px}
+.sound[aria-pressed=true] .bars i{animation:eq .9s ease-in-out infinite}
+.sound[aria-pressed=true] .bars i:nth-child(2){animation-delay:-.3s}
+.sound[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+.hero-media{top:calc(-1 * var(--lift,0px));height:calc(100% + var(--lift,0px))}
 
 .wrap{padding:0 var(--pad)}
 .eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
@@ -169,6 +178,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <li class="hide-s"><a href="#about">About</a></li>
     <li><a href="Cansu_Akin_Portfolio.pdf" target="_blank" rel="noopener">PDF</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><button class="sound" id="soundBtn" aria-pressed="false" aria-label="Turn sound on"><span class="bars"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button></li>
   </ul>
 </nav>
 
@@ -442,6 +452,7 @@ const fitHero=()=>{
   const h=Math.max(innerHeight,screen.height);
   hero.style.height=h+'px';
   hero.style.setProperty('--below',Math.max(0,h-innerHeight)+'px');
+  hero.style.setProperty('--lift','100px');
 };
 fitHero(); addEventListener('orientationchange',()=>setTimeout(fitHero,300));
 const nav=document.getElementById('nav');
@@ -488,6 +499,30 @@ if(!reduce){
     cap.textContent=names[i]; tint();
   },7000);
 }
+
+// Soundtrack: the Bulb Party audio, looped gaplessly with Web Audio. Browsers only allow sound
+// after a tap, so it starts from the Sound button and keeps playing under every loop and on scroll.
+const btn=document.getElementById('soundBtn');
+let ctx,gain,buf,src,on=false;
+async function ensureAudio(){
+  if(ctx) return;
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  gain=ctx.createGain(); gain.gain.value=0; gain.connect(ctx.destination);
+  const r=await fetch('audio/bulb-party.m4a'); buf=await ctx.decodeAudioData(await r.arrayBuffer());
+}
+async function setSound(v){
+  on=v; btn.setAttribute('aria-pressed',v); btn.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');
+  if(v){
+    const pending=ensureAudio(); if(ctx&&ctx.state!=='running') ctx.resume(); await pending; if(ctx.state!=='running') await ctx.resume();
+    if(!src){ src=ctx.createBufferSource(); src.buffer=buf; src.loop=true; src.connect(gain); src.start(); }
+    gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(.8,ctx.currentTime,.15);
+  }else if(ctx){
+    gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(0,ctx.currentTime,.12);
+  }
+}
+btn.addEventListener('click',()=>setSound(!on));
+document.addEventListener('visibilitychange',()=>{ if(!ctx) return; document.hidden?ctx.suspend():(on&&ctx.resume()); });
 </script>
 </body>
 </html>
