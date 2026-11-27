@@ -121,6 +121,18 @@ figcaption b{color:var(--ink);font-weight:500}
 .sq img{aspect-ratio:1;object-fit:cover}
 .r43 img{aspect-ratio:4/3;object-fit:cover}
 
+.row{display:flex;gap:12px;align-items:flex-start}
+.row figure{flex:var(--r) 1 0;min-width:0}
+@media (max-width:860px){
+  /* 3-up rows become a swipeable strip on phones instead of leaving one image alone on its own line */
+  .row{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .row figure{flex:0 0 auto;width:calc(min(62vh,520px) * var(--r));max-width:86vw;scroll-snap-align:start}
+  .row figure img{height:min(62vh,520px);width:100%;object-fit:cover}
+  .row-hint{display:block}
+}
+.row-hint{display:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.fit-bottle img{object-fit:contain;background:linear-gradient(#a6a299,#7b7670)}  /* tall render: show the whole bottle */
 /* confidential cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:var(--card);border-radius:8px;padding:clamp(22px,3vw,40px)}
@@ -280,13 +292,13 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>As the sole designer, I took interactive exhibits for children from competitor research and play scenarios to final design, exhibition spaces and catalogs.</p>
   </div>
   <div class="grid g-main">
-    <figure class="cover"><img src="img/renko-wall.jpg" alt="Microscope and insects wall" loading="lazy"><figcaption><b>Microscope and insects wall</b> · exhibit visualization</figcaption></figure>
+    <figure class="cover"><img src="img/renko-wall-hd.jpg" alt="Microscope and insects wall" loading="lazy"><figcaption><b>Microscope and insects wall</b> · exhibit visualization</figcaption></figure>
     <div>
       <div class="sub">
-        <figure class="sq"><img src="img/renko-kiosk.jpg" alt="Magnetism kiosk" loading="lazy"></figure>
-        <figure class="sq"><img src="img/renko-2.jpg" alt="Exhibit concept" loading="lazy"></figure>
-        <figure class="sq"><img src="img/renko-3.jpg" alt="Optical table" loading="lazy"></figure>
-        <figure class="sq"><img src="img/renko-4.jpg" alt="Dynamo cycling exhibit" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-kiosk-hd.jpg" alt="Magnetism kiosk" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-2-hd.jpg" alt="Exhibit concept" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-3-hd.jpg" alt="Optical table" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-4-hd.jpg" alt="Dynamo cycling exhibit" loading="lazy"></figure>
       </div>
       <figcaption><b>Magnetism kiosk, optical table</b>, electricity with a piston, dynamo cycling</figcaption>
     </div>
@@ -300,7 +312,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <div class="tags"><span class="tag">Play</span><span class="tag">Interaction</span><span class="tag">Prototype</span></div></div>
     <p>Playground equipment that turns music and movement into active play, with Park Kent Mobilyaları. I prototyped it as a 3D-printed scale model and simulated the interaction live on a Novation Launchpad.</p>
   </div>
-  <figure><img src="img/synchronicity.jpg" alt="Children playing around the Synchronicity playground equipment" loading="lazy"><figcaption><b>Concept visualization</b></figcaption></figure>
+  <figure><img src="img/synchronicity-hd.jpg" alt="Children playing around the Synchronicity playground equipment" loading="lazy"><figcaption><b>Concept visualization</b></figcaption></figure>
 </section>
 
 <!-- 04 zubaz -->
@@ -330,15 +342,15 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>An autonomous electric shuttle service for university campuses. We mapped how people board, ride and get off, then designed the service and the shuttle's interaction with passengers around it.</p>
   </div>
   <div class="grid g-main">
-    <figure class="cover"><img src="img/taglio-shuttle.jpg" alt="Taglio shuttle exterior visualization" loading="lazy"><figcaption><b>Shuttle concept</b> · exterior visualization</figcaption></figure>
+    <figure class="cover"><img src="img/taglio-shuttle-hd.jpg" alt="Taglio shuttle exterior visualization" loading="lazy"><figcaption><b>Shuttle concept</b> · exterior visualization</figcaption></figure>
     <div>
       <div class="sub">
-        <figure class="r43"><img src="img/taglio-ctx1.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx2.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx3.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx4.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx5.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx6.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx1-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx2-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx3-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx4-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx5-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx6-hd.jpg" alt="Campus context" loading="lazy"></figure>
       </div>
       <figcaption><b>Context research</b> · campus paths, stops and queues</figcaption>
     </div>
@@ -349,10 +361,10 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>Each research finding became a feature of the service and the shuttle, tested through a storyboard of the full ride.</p>
   </div>
   <div class="findings">
-    <div><div class="n">01</div><h4>Route information is hard to get</h4><figure class="r43"><img src="img/taglio-f1.jpg" alt="Station display" loading="lazy"></figure><p>Riders check the shuttle's location and arrival time at the station display or in the app.</p></div>
-    <div><div class="n">02</div><h4>Riders get no feedback from a driverless shuttle</h4><figure class="r43"><img src="img/taglio-f2.jpg" alt="Door LEDs" loading="lazy"></figure><p>LEDs turn green when the doors open, so riders know when to board.</p></div>
-    <div><div class="n">03</div><h4>Bags and models are hard to store on board</h4><figure class="r43"><img src="img/taglio-f3.jpg" alt="Window poles" loading="lazy"></figure><p>Poles by the windows hold belongings and charge phones for standing riders.</p></div>
-    <div><div class="n">04</div><h4>Adults are uncomfortable in crowds</h4><figure class="r43"><img src="img/taglio-f4.jpg" alt="Middle pole" loading="lazy"></figure><p>When it is crowded, a middle pole supports standing riders.</p></div>
+    <div><div class="n">01</div><h4>Route information is hard to get</h4><figure class="r43"><img src="img/taglio-f1-hd.jpg" alt="Station display" loading="lazy"></figure><p>Riders check the shuttle's location and arrival time at the station display or in the app.</p></div>
+    <div><div class="n">02</div><h4>Riders get no feedback from a driverless shuttle</h4><figure class="r43"><img src="img/taglio-f2-hd.jpg" alt="Door LEDs" loading="lazy"></figure><p>LEDs turn green when the doors open, so riders know when to board.</p></div>
+    <div><div class="n">03</div><h4>Bags and models are hard to store on board</h4><figure class="r43"><img src="img/taglio-f3-hd.jpg" alt="Window poles" loading="lazy"></figure><p>Poles by the windows hold belongings and charge phones for standing riders.</p></div>
+    <div><div class="n">04</div><h4>Adults are uncomfortable in crowds</h4><figure class="r43"><img src="img/taglio-f4-hd.jpg" alt="Middle pole" loading="lazy"></figure><p>When it is crowded, a middle pole supports standing riders.</p></div>
   </div>
 </section>
 
@@ -363,11 +375,12 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <div class="tags"><span class="tag">Lighting</span><span class="tag">Connected product</span><span class="tag">Team of five</span></div></div>
     <p>An outdoor lighting family of pole tops, bollards and in-ground lights. Runners and cyclists connect through an app, and light follows them along the path in their own color.</p>
   </div>
-  <div class="grid g-3">
-    <figure><img src="img/compathion-family.jpg" alt="Lighting product family" loading="lazy"><figcaption><b>Product family</b> · pole top, bollard, in-ground</figcaption></figure>
-    <figure><img src="img/compathion-scenarios.jpg" alt="Use scenarios storyboard" loading="lazy"><figcaption><b>Scenarios</b> · daily, team, stand-by</figcaption></figure>
-    <figure><img src="img/compathion-mockups.jpg" alt="Scale model and prototypes" loading="lazy"><figcaption><b>Mock-ups</b> · scale model and prototypes</figcaption></figure>
+  <div class="row">
+    <figure style="--r:0.5579"><img src="img/compathion-family-hd.jpg" alt="Lighting product family" loading="lazy"><figcaption><b>Product family</b> · pole top, bollard, in-ground</figcaption></figure>
+    <figure style="--r:0.6797"><img src="img/compathion-scenarios-hd.jpg" alt="Use scenarios storyboard" loading="lazy"><figcaption><b>Scenarios</b> · daily, team, stand-by</figcaption></figure>
+    <figure style="--r:1.0485"><img src="img/compathion-mockups-hd.jpg" alt="Scale model and prototypes" loading="lazy"><figcaption><b>Mock-ups</b> · scale model and prototypes</figcaption></figure>
   </div>
+  <div class="row-hint">Swipe →</div>
 </section>
 
 <!-- 07 form -->
@@ -377,12 +390,12 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>Product concepts and visualizations from my studio years.</p>
   </div>
   <div class="grid g-main">
-    <figure class="cover"><img src="img/bunba.jpg" alt="Bunba bathroom tap" loading="lazy"><figcaption><b>Bunba</b> · bathroom tap inspired by lucky bamboo, visualization</figcaption></figure>
+    <figure class="cover"><img src="img/bunba-hd.jpg" alt="Bunba bathroom tap" loading="lazy"><figcaption><b>Bunba</b> · bathroom tap inspired by lucky bamboo, visualization</figcaption></figure>
     <div class="sub">
-      <figure class="r43"><img src="img/bosch-drill.jpg" alt="Bosch drill render" loading="lazy"><figcaption><b>Bosch drill</b> · render</figcaption></figure>
-      <figure class="r43"><img src="img/headphones.jpg" alt="Headphones material study" loading="lazy"><figcaption><b>Headphones</b> · materials</figcaption></figure>
-      <figure class="r43"><img src="img/glove-fit.jpg" alt="Glove Fit" loading="lazy"><figcaption><b>Glove Fit</b> · with LAV</figcaption></figure>
-      <figure class="r43"><img src="img/cuboctahedron.jpg" alt="Cuboctahedron bottle" loading="lazy"><figcaption><b>Cuboctahedron</b> · bottle</figcaption></figure>
+      <figure class="r43"><img src="img/bosch-drill-hd.jpg" alt="Bosch drill render" loading="lazy"><figcaption><b>Bosch drill</b> · render</figcaption></figure>
+      <figure class="r43"><img src="img/headphones-hd.jpg" alt="Headphones material study" loading="lazy"><figcaption><b>Headphones</b> · materials</figcaption></figure>
+      <figure class="r43"><img src="img/glove-fit-hd.jpg" alt="Glove Fit" loading="lazy"><figcaption><b>Glove Fit</b> · with LAV</figcaption></figure>
+      <figure class="r43 fit-bottle"><img src="img/cuboctahedron-hd.jpg" alt="Cuboctahedron bottle" loading="lazy"><figcaption><b>Cuboctahedron</b> · bottle</figcaption></figure>
     </div>
   </div>
 </section>
@@ -393,11 +406,12 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <div><div class="eyebrow">08 · Sketching</div><h2>Thinking <em>by hand</em></h2></div>
     <p>Observational pencil studies of everyday products.</p>
   </div>
-  <div class="grid" style="grid-template-columns:3fr 1.3fr 1fr;align-items:end">
-    <figure><img src="img/sketch-products.jpg" alt="Pencil product studies" loading="lazy"><figcaption><b>Product studies</b> · pencil</figcaption></figure>
-    <figure><img src="img/sketch-wagenfeld.jpg" alt="Wagenfeld lamp sketch" loading="lazy"><figcaption><b>Wagenfeld lamp</b></figcaption></figure>
-    <figure><img src="img/sketch-lava.jpg" alt="Lava lamp sketch" loading="lazy"><figcaption><b>Lava lamp</b></figcaption></figure>
+  <div class="row">
+    <figure style="--r:1.6194"><img src="img/sketch-products-hd.jpg" alt="Pencil product studies" loading="lazy"><figcaption><b>Product studies</b> · pencil</figcaption></figure>
+    <figure style="--r:0.5138"><img src="img/sketch-wagenfeld-hd.jpg" alt="Wagenfeld lamp sketch" loading="lazy"><figcaption><b>Wagenfeld lamp</b></figcaption></figure>
+    <figure style="--r:0.3308"><img src="img/sketch-lava-hd.jpg" alt="Lava lamp sketch" loading="lazy"><figcaption><b>Lava lamp</b></figcaption></figure>
   </div>
+  <div class="row-hint">Swipe →</div>
 </section>
 
 <!-- 09 motion -->
@@ -410,10 +424,10 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     </div>
   </div>
   <div class="grid g-4">
-    <figure class="r43"><img src="img/bulb-party.jpg" alt="Bulb Party" loading="lazy"><figcaption><b>Bulb Party</b> · animation</figcaption></figure>
-    <figure class="r43"><img src="img/inflated-text.jpg" alt="Inflated Text" loading="lazy"><figcaption><b>Inflated Text</b> · animation</figcaption></figure>
-    <figure class="r43"><img src="img/slice-loop.jpg" alt="Slice Loop" loading="lazy"><figcaption><b>Slice Loop</b> · animation</figcaption></figure>
-    <figure class="r43"><img src="img/dragon-ring.jpg" alt="Dragon Skin Ring" loading="lazy"><figcaption><b>Dragon Skin Ring</b></figcaption></figure>
+    <figure class="r43"><img src="img/bulb-party-still.jpg" alt="Bulb Party" loading="lazy"><figcaption><b>Bulb Party</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/inflated-text-still.jpg" alt="Inflated Text" loading="lazy"><figcaption><b>Inflated Text</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/slice-loop-still.jpg" alt="Slice Loop" loading="lazy"><figcaption><b>Slice Loop</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/dragon-ring-still.jpg" alt="Dragon Skin Ring" loading="lazy"><figcaption><b>Dragon Skin Ring</b></figcaption></figure>
   </div>
 </section>
 
@@ -424,11 +438,12 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <p style="font:italic 22px/1.3 var(--serif);color:var(--olive);margin-top:10px">An interactive audiovisual installation you play by touch.</p></div>
     <p>A self-directed piece for the year-end exhibition of the MFA in Media and Design. Visitors reach into a raw, cave-like surface, and the visuals and sound on the screen shift under their hands.</p>
   </div>
-  <div class="grid g-3">
-    <figure><img src="img/wabi-1.jpg" alt="Installation still" loading="lazy"></figure>
-    <figure><img src="img/wabi-2.jpg" alt="Installation still" loading="lazy"></figure>
-    <figure><img src="img/wabi-3.jpg" alt="Installation still" loading="lazy"></figure>
+  <div class="row">
+    <figure style="--r:0.5629"><img src="img/wabi-1-hd.jpg" alt="Installation still" loading="lazy"></figure>
+    <figure style="--r:0.5629"><img src="img/wabi-2-hd.jpg" alt="Installation still" loading="lazy"></figure>
+    <figure style="--r:0.5629"><img src="img/wabi-3-hd.jpg" alt="Installation still" loading="lazy"></figure>
   </div>
+  <div class="row-hint">Swipe →</div>
   <figcaption><b>Playing the surface</b> · stills from the installation video</figcaption>
 </section>
 
