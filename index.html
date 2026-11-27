@@ -127,8 +127,8 @@ figcaption b{color:var(--ink);font-weight:500}
   /* 3-up rows become a swipeable strip on phones instead of leaving one image alone on its own line */
   .row{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px;scrollbar-width:none}
   .row::-webkit-scrollbar{display:none}
-  .row figure{flex:0 0 auto;width:calc(min(62vh,520px) * var(--r));max-width:86vw;scroll-snap-align:start}
-  .row figure img{height:min(62vh,520px);width:100%;object-fit:cover}
+  .row figure{flex:0 0 auto;width:min(calc(min(62vh,520px) * var(--r)),86vw);scroll-snap-align:start}
+  .row figure img{height:auto;width:100%}
   .row-hint{display:block}
 }
 .row-hint{display:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
@@ -177,6 +177,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
   .hero,.about,.phead,.cards,.zubaz,.contact,.g-main{grid-template-columns:1fr}
   .g-3,.g-4,.findings{grid-template-columns:1fr 1fr}
   .phead{align-items:start}
+  figure.cover img{height:auto}
 }
 @media (max-width:520px){
   .g-2.keep2{grid-template-columns:1fr 1fr}
@@ -345,12 +346,12 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <figure class="cover"><img src="img/taglio-shuttle-hd.jpg" alt="Taglio shuttle exterior visualization" loading="lazy"><figcaption><b>Shuttle concept</b> · exterior visualization</figcaption></figure>
     <div>
       <div class="sub">
-        <figure class="r43"><img src="img/taglio-ctx1-hd.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx2-hd.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx3-hd.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx4-hd.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx5-hd.jpg" alt="Campus context" loading="lazy"></figure>
-        <figure class="r43"><img src="img/taglio-ctx6-hd.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx1-hd2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx2-hd2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx3-hd2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx4-hd2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx5-hd2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx6-hd2.jpg" alt="Campus context" loading="lazy"></figure>
       </div>
       <figcaption><b>Context research</b> · campus paths, stops and queues</figcaption>
     </div>
@@ -361,10 +362,10 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>Each research finding became a feature of the service and the shuttle, tested through a storyboard of the full ride.</p>
   </div>
   <div class="findings">
-    <div><div class="n">01</div><h4>Route information is hard to get</h4><figure class="r43"><img src="img/taglio-f1-hd.jpg" alt="Station display" loading="lazy"></figure><p>Riders check the shuttle's location and arrival time at the station display or in the app.</p></div>
-    <div><div class="n">02</div><h4>Riders get no feedback from a driverless shuttle</h4><figure class="r43"><img src="img/taglio-f2-hd.jpg" alt="Door LEDs" loading="lazy"></figure><p>LEDs turn green when the doors open, so riders know when to board.</p></div>
-    <div><div class="n">03</div><h4>Bags and models are hard to store on board</h4><figure class="r43"><img src="img/taglio-f3-hd.jpg" alt="Window poles" loading="lazy"></figure><p>Poles by the windows hold belongings and charge phones for standing riders.</p></div>
-    <div><div class="n">04</div><h4>Adults are uncomfortable in crowds</h4><figure class="r43"><img src="img/taglio-f4-hd.jpg" alt="Middle pole" loading="lazy"></figure><p>When it is crowded, a middle pole supports standing riders.</p></div>
+    <div><div class="n">01</div><h4>Route information is hard to get</h4><figure><img src="img/taglio-f1-hd2.jpg" alt="Station display" loading="lazy"></figure><p>Riders check the shuttle's location and arrival time at the station display or in the app.</p></div>
+    <div><div class="n">02</div><h4>Riders get no feedback from a driverless shuttle</h4><figure><img src="img/taglio-f2-hd2.jpg" alt="Door LEDs" loading="lazy"></figure><p>LEDs turn green when the doors open, so riders know when to board.</p></div>
+    <div><div class="n">03</div><h4>Bags and models are hard to store on board</h4><figure><img src="img/taglio-f3-hd2.jpg" alt="Window poles" loading="lazy"></figure><p>Poles by the windows hold belongings and charge phones for standing riders.</p></div>
+    <div><div class="n">04</div><h4>Adults are uncomfortable in crowds</h4><figure><img src="img/taglio-f4-hd2.jpg" alt="Middle pole" loading="lazy"></figure><p>When it is crowded, a middle pole supports standing riders.</p></div>
   </div>
 </section>
 
@@ -376,9 +377,9 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
     <p>An outdoor lighting family of pole tops, bollards and in-ground lights. Runners and cyclists connect through an app, and light follows them along the path in their own color.</p>
   </div>
   <div class="row">
-    <figure style="--r:0.5579"><img src="img/compathion-family-hd.jpg" alt="Lighting product family" loading="lazy"><figcaption><b>Product family</b> · pole top, bollard, in-ground</figcaption></figure>
+    <figure style="--r:0.5408"><img src="img/compathion-family-hd-c.jpg" alt="Lighting product family" loading="lazy"><figcaption><b>Product family</b> · pole top, bollard, in-ground</figcaption></figure>
     <figure style="--r:0.6797"><img src="img/compathion-scenarios-hd.jpg" alt="Use scenarios storyboard" loading="lazy"><figcaption><b>Scenarios</b> · daily, team, stand-by</figcaption></figure>
-    <figure style="--r:1.0485"><img src="img/compathion-mockups-hd.jpg" alt="Scale model and prototypes" loading="lazy"><figcaption><b>Mock-ups</b> · scale model and prototypes</figcaption></figure>
+    <figure style="--r:1.0485"><img src="img/compathion-mockups-hd2.jpg" alt="Scale model and prototypes" loading="lazy"><figcaption><b>Mock-ups</b> · scale model and prototypes</figcaption></figure>
   </div>
   <div class="row-hint">Swipe →</div>
 </section>
@@ -395,7 +396,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <figure class="r43"><img src="img/bosch-drill-hd.jpg" alt="Bosch drill render" loading="lazy"><figcaption><b>Bosch drill</b> · render</figcaption></figure>
       <figure class="r43"><img src="img/headphones-hd.jpg" alt="Headphones material study" loading="lazy"><figcaption><b>Headphones</b> · materials</figcaption></figure>
       <figure class="r43"><img src="img/glove-fit-hd.jpg" alt="Glove Fit" loading="lazy"><figcaption><b>Glove Fit</b> · with LAV</figcaption></figure>
-      <figure class="r43 fit-bottle"><img src="img/cuboctahedron-hd.jpg" alt="Cuboctahedron bottle" loading="lazy"><figcaption><b>Cuboctahedron</b> · bottle</figcaption></figure>
+      <figure class="r43"><img src="img/cuboctahedron-wide.jpg" alt="Cuboctahedron bottle" loading="lazy"><figcaption><b>Cuboctahedron</b> · bottle</figcaption></figure>
     </div>
   </div>
 </section>
