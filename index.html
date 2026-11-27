@@ -61,14 +61,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) 50%;opacity:0;transition:opacity 1.2s ease}
 .hero-media.active{opacity:1}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
-.hero-text{position:absolute;left:0;right:0;bottom:calc(100lvh - 100svh + env(safe-area-inset-bottom) + clamp(48px,9svh,120px))}
+.hero-text{position:absolute;left:0;right:0;bottom:calc(var(--below,0px) + clamp(48px,9svh,120px))}
 .hero-text .eyebrow{color:#d6deb8}
 .hero-text h1{font-size:clamp(64px,12vw,176px);margin:10px 0 12px}
 .hero-text .lead{font:italic clamp(22px,2.4vw,32px)/1.2 var(--serif);max-width:20ch;color:#f3f1ea}
 .hero-text .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
 .btn.light{border-color:#f3f1ea;color:#f3f1ea}
 .btn.light:hover{background:#f3f1ea;color:var(--ink)}
-.hero-caption{position:absolute;right:0;bottom:calc(100lvh - 100svh + env(safe-area-inset-bottom) + 20px);text-align:right;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.75)}
+.hero-caption{position:absolute;right:0;bottom:calc(var(--below,0px) + 20px);text-align:right;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.75)}
 .nav.on-hero:not(.scrolled){background:transparent;backdrop-filter:none}
 .nav.on-hero:not(.scrolled) a:not(.mark){color:rgba(243,241,234,.85)}
 
@@ -434,6 +434,15 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 </main>
 
 <script>
+// Phones: make the hero as tall as the whole screen so it also fills the area behind Safari's bottom toolbar.
+const hero=document.getElementById('top');
+const fitHero=()=>{
+  if(!matchMedia('(pointer:coarse)').matches) return;
+  const h=Math.max(innerHeight,screen.height);
+  hero.style.height=h+'px';
+  hero.style.setProperty('--below',Math.max(0,h-innerHeight)+'px');
+};
+fitHero(); addEventListener('orientationchange',()=>setTimeout(fitHero,300));
 const nav=document.getElementById('nav');
 nav.classList.add('on-hero');
 const onScroll=()=>nav.classList.toggle('scrolled',scrollY>innerHeight-80);
