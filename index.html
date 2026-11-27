@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f1f1c">
+<meta name="theme-color" content="#878a7e">
 <title>Cansu Akın — Product Designer</title>
 <meta name="description" content="Cansu Akın, product designer working across digital and physical products. Portfolio 2026.">
 <meta property="og:title" content="Cansu Akın — Product Designer">
 <meta property="og:description" content="I design the space between software and hardware.">
 <meta property="og:image" content="img/taglio-hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235b6b35'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23efede7' text-anchor='middle'%3Eca%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233d3fb8'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23f0eee9' text-anchor='middle'%3Eca%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#efede7; --card:#f6f5f1; --ink:#1d1d1b; --muted:#6f6e69; --line:#d9d6cd;
-  --olive:#5b6b35; --dark:#1f1f1c;
+  --bg:#f0eee9; /* Pantone 2026 Cloud Dancer (approx.) */ --card:#f8f7f4; --ink:#1d1d1b; --muted:#6f6e69; --line:#d9d6cd;
+  --olive:#3d3fb8; /* accent: WGSN x Coloro 2027 'Luminous Blue' (approx.) */ --lilac:#c9c8f6; --dark:#1f1f1c;
   --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
 }
@@ -74,7 +74,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,28,.28) 0%,rgba(20,18,28,0) 22%,rgba(20,18,28,0) 42%,rgba(20,18,28,.45) 62%,rgba(20,18,28,.78) 100%),radial-gradient(120% 60% at 0% 85%,rgba(20,18,28,.35),rgba(20,18,28,0) 70%)}
 .hero-text h1,.hero-text .lead{text-shadow:0 1px 24px rgba(20,18,28,.35)}
 .hero-text{position:absolute;left:0;right:0;bottom:calc(var(--below,0px) + clamp(48px,9svh,120px))}
-.hero-text .eyebrow{color:#d6deb8}
+.hero-text .eyebrow{color:var(--lilac)}
 .hero-text h1{font-size:clamp(64px,12vw,176px);margin:10px 0 12px}
 .hero-text .lead{font:italic clamp(22px,2.4vw,32px)/1.2 var(--serif);max-width:20ch;color:#f3f1ea}
 .hero-text .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
@@ -145,7 +145,7 @@ figcaption b{color:var(--ink);font-weight:500}
 
 /* dark section */
 .dark{background:var(--dark);color:#ecebe6;border-top:none;margin-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
-.dark .eyebrow,.dark em{color:#a9b77d}
+.dark .eyebrow,.dark em{color:var(--lilac)}
 .dark p{color:#bdbcb5}
 .dark figcaption{color:#8d8c86}
 .dark figcaption b{color:#ecebe6}
@@ -472,7 +472,7 @@ const edge=['#878a7e','#6064a5','#7c829d','#000000'];
 const syncAmbient=()=>{}; const ambient=null;
 const themeMeta=document.querySelector('meta[name=theme-color]');
 const tint=()=>{
-  const c=scrollY<innerHeight*0.6?edge[i]:'#efede7';
+  const c=scrollY<innerHeight*0.6?edge[i]:'#f0eee9';
   document.documentElement.style.backgroundColor=c; if(themeMeta) themeMeta.content=c;
 };
 addEventListener('scroll',()=>tint(),{passive:true});
