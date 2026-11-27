@@ -23,7 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html{background:#878a7e;transition:background-color 1.2s ease}
+html{background:#878a7e;transition:background-color .4s ease}
 body{background:transparent}
 body{color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:auto}
@@ -175,7 +175,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 <header class="hero-full" id="top">
   <!-- Full-canvas loops. Drop MP4s into /video with these names; until then the poster images show. -->
   <video class="hero-media active" style="--pos:35%" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/bulb-party-hero.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50%" poster="img/inflated-text-hero.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:51%" poster="img/inflated-text-hero.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
   <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:70%" poster="img/slice-loop-hero.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
   <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50%" poster="img/dragon-ring-hero.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
@@ -455,6 +455,14 @@ const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
 // Colour of each video's top edge (with the hero's shade applied). Safari paints its status-bar
 // area from the page background, so this makes the bar blend into whichever loop is playing.
 const edge=['#878a7e','#6064a5','#7c829d','#000000'];
+// Bulb Party is a small landscape clip: on a portrait phone it gets cropped and zoomed ~4x and
+// its compression shows. Phones in portrait start with the square loops instead.
+if(matchMedia('(orientation: portrait)').matches){
+  const b=media.shift(); names.shift(); edge.shift();
+  b.pause(); b.removeAttribute('autoplay'); b.remove();
+  media[0].classList.add('active'); media[0].preload='auto';
+  document.getElementById('heroCap').textContent=names[0];
+}
 const themeMeta=document.querySelector('meta[name=theme-color]');
 const tint=()=>{
   const c=scrollY<innerHeight*0.6?edge[i]:'#efede7';
