@@ -23,13 +23,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html,body{background:var(--dark)}
+body{color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
 em{font-style:italic;color:var(--olive)}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:calc(14px + env(safe-area-inset-top)) !important;display:flex;justify-content:space-between;align-items:center;
   padding:14px var(--pad);background:rgba(239,237,231,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-color:var(--line)}
 .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--olive);color:var(--bg);
@@ -56,8 +57,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .collage img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
 
 /* full-canvas hero */
-.hero-full{position:relative;height:100vh;height:100lvh;min-height:560px;overflow:hidden;background:var(--dark);color:#f3f1ea}
-.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity 1.2s ease}
+.hero-full{position:relative;height:100vh;height:calc(100lvh + env(safe-area-inset-bottom));min-height:560px;overflow:hidden;background:var(--dark);color:#f3f1ea}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) 50%;opacity:0;transition:opacity 1.2s ease}
 .hero-media.active{opacity:1}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
 .hero-text{position:absolute;left:0;right:0;bottom:calc(100lvh - 100svh + env(safe-area-inset-bottom) + clamp(48px,9svh,120px))}
@@ -71,6 +72,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .nav.on-hero:not(.scrolled){background:transparent;backdrop-filter:none}
 .nav.on-hero:not(.scrolled) a:not(.mark){color:rgba(243,241,234,.85)}
 
+main.page{background:var(--bg)}
 /* about */
 section{scroll-margin-top:70px}
 .about{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(28px,4vw,64px);padding-top:clamp(50px,7vw,100px);padding-bottom:clamp(50px,7vw,100px);border-top:1px solid var(--line)}
@@ -171,10 +173,10 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 
 <header class="hero-full" id="top">
   <!-- Full-canvas loops. Drop MP4s into /video with these names; until then the poster images show. -->
-  <video class="hero-media active" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/bulb-party-hero.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/inflated-text.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/slice-loop.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/dragon-ring.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
+  <video class="hero-media active" style="--pos:35%" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/bulb-party-hero.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50%" poster="img/inflated-text-hero.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:35%" poster="img/slice-loop-hero.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50%" poster="img/dragon-ring-hero.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
   <div class="hero-text wrap">
     <div class="eyebrow">Portfolio 2026</div>
@@ -188,6 +190,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
   <div class="hero-caption wrap"><span id="heroCap">Bulb Party</span> · Cinema 4D loop</div>
 </header>
 
+<main class="page">
 <section class="wrap about" id="about">
   <div>
     <div class="eyebrow">About</div>
@@ -428,6 +431,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 </section>
 
 <footer><span>Cansu Akın — Portfolio 2026</span><a href="#top" style="text-decoration:none">Back to top ↑</a></footer>
+</main>
 
 <script>
 const nav=document.getElementById('nav');
