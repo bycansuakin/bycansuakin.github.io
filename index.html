@@ -47,9 +47,7 @@ em{font-style:italic;color:var(--olive)}
 .sound[aria-pressed=true] .bars i:nth-child(2){animation-delay:-.3s}
 .sound[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{0%,100%{height:3px}50%{height:11px}}
-.hero-media{top:calc(-1 * var(--lift,0px));height:calc(100% + var(--lift,0px))}
-.hero-media.fit{object-fit:contain;top:40px;height:calc(100% - var(--below,0px) - 260px)}
-.hero-ambient{filter:blur(28px) brightness(.85) saturate(1.1);transform:scale(1.15)}
+
 
 .wrap{padding:0 var(--pad)}
 .eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
@@ -72,6 +70,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .hero-full{position:relative;height:100vh;height:calc(100lvh + env(safe-area-inset-bottom));min-height:560px;overflow:hidden;background:var(--dark);color:#f3f1ea}
 .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) 50%;opacity:0;transition:opacity 1.2s ease}
 .hero-media.active{opacity:1}
+.hero-media{transform:translateY(calc(-.5 * var(--below,0px)))}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
 .hero-text{position:absolute;left:0;right:0;bottom:calc(var(--below,0px) + clamp(48px,9svh,120px))}
 .hero-text .eyebrow{color:#d6deb8}
@@ -187,7 +186,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 <header class="hero-full" id="top">
   <!-- Full-canvas loops. Drop MP4s into /video with these names; until then the poster images show. -->
   <video class="hero-media active" style="--pos:35%" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/bulb-party-hero.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:51%" poster="img/inflated-text-hero.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50.6%" poster="img/inflated-text-hero.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
   <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:70%" poster="img/slice-loop-hero.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
   <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" style="--pos:50%" poster="img/dragon-ring-hero.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
@@ -454,7 +453,6 @@ const fitHero=()=>{
   const h=Math.max(innerHeight,screen.height);
   hero.style.height=h+'px';
   hero.style.setProperty('--below',Math.max(0,h-innerHeight)+'px');
-  hero.style.setProperty('--lift','100px');
 };
 fitHero(); addEventListener('orientationchange',()=>setTimeout(fitHero,300));
 const nav=document.getElementById('nav');
@@ -470,20 +468,7 @@ const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
 const edge=['#878a7e','#6064a5','#7c829d','#000000'];
 // Bulb Party is a small landscape clip: on a portrait phone it gets cropped and zoomed ~4x and
 // its compression shows. Phones in portrait start with the square loops instead.
-// Bulb Party is a landscape clip. On a portrait phone, "cover" would crop and zoom it ~4x, so there it
-// plays full-width ("contain") over a blurred, moving copy of itself that fills the screen.
-const bulb=media[0]; let ambient=null;
-if(matchMedia('(orientation: portrait)').matches){
-  bulb.classList.add('fit');
-  ambient=bulb.cloneNode(true);
-  ambient.className='hero-media hero-ambient active'; ambient.removeAttribute('style');
-  bulb.before(ambient);
-}
-const syncAmbient=()=>{ if(!ambient) return;
-  const show=media[i]===bulb; ambient.classList.toggle('active',show);
-  if(show){ ambient.currentTime=bulb.currentTime||0; const p=ambient.play(); if(p)p.catch(()=>{}); }
-  else setTimeout(()=>ambient.pause(),1300);
-};
+const syncAmbient=()=>{}; const ambient=null;
 const themeMeta=document.querySelector('meta[name=theme-color]');
 const tint=()=>{
   const c=scrollY<innerHeight*0.6?edge[i]:'#efede7';
@@ -510,29 +495,38 @@ if(!reduce){
   },7000);
 }
 
-// Soundtrack: the Bulb Party audio, looped gaplessly with Web Audio. Browsers only allow sound
-// after a tap, so it starts from the Sound button and keeps playing under every loop and on scroll.
+// Soundtrack: the Bulb Party audio (8 seamless repeats per file, looped). It belongs to the hero:
+// it fades out as you scroll down into the work and fades back in when you return to the top.
+// Browsers only allow sound after a tap, so it starts from the Sound button.
 const btn=document.getElementById('soundBtn');
-let ctx,gain,buf,src,on=false;
-async function ensureAudio(){
+const bgm=new Audio('audio/bulb-party.m4a'); bgm.loop=true; bgm.preload='auto';
+bgm.setAttribute('playsinline','');
+let on=false, ctx=null, gain=null;
+const target=()=>on?Math.max(0,1-scrollY/(innerHeight*0.7))*0.8:0;
+function wire(){            // route through Web Audio so the volume can fade (iOS ignores audio.volume)
   if(ctx) return;
-  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  gain=ctx.createGain(); gain.gain.value=0; gain.connect(ctx.destination);
-  const r=await fetch('audio/bulb-party.m4a'); buf=await ctx.decodeAudioData(await r.arrayBuffer());
+  try{
+    if(navigator.audioSession) navigator.audioSession.type='playback';   // play even with the silent switch on
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    gain=ctx.createGain(); gain.gain.value=0;
+    ctx.createMediaElementSource(bgm).connect(gain); gain.connect(ctx.destination);
+  }catch(e){ ctx=null; gain=null; }
 }
-async function setSound(v){
+function apply(){
+  const v=target();
+  if(gain){ gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(v,ctx.currentTime,.12); }
+  else bgm.volume=v;
+  if(on&&v>0&&bgm.paused) bgm.play().catch(()=>{});
+  if(v===0&&!bgm.paused) setTimeout(()=>{ if(target()===0) bgm.pause(); },600);
+}
+function setSound(v){
   on=v; btn.setAttribute('aria-pressed',v); btn.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');
-  if(v){
-    const pending=ensureAudio(); if(ctx&&ctx.state!=='running') ctx.resume(); await pending; if(ctx.state!=='running') await ctx.resume();
-    if(!src){ src=ctx.createBufferSource(); src.buffer=buf; src.loop=true; src.connect(gain); src.start(); }
-    gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(.8,ctx.currentTime,.15);
-  }else if(ctx){
-    gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(0,ctx.currentTime,.12);
-  }
+  if(v){ wire(); if(ctx&&ctx.state!=='running') ctx.resume(); bgm.play().catch(()=>{}); }
+  apply();
 }
 btn.addEventListener('click',()=>setSound(!on));
-document.addEventListener('visibilitychange',()=>{ if(!ctx) return; document.hidden?ctx.suspend():(on&&ctx.resume()); });
+addEventListener('scroll',apply,{passive:true});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) bgm.pause(); else apply(); });
 </script>
 </body>
 </html>
