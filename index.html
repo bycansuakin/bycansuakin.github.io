@@ -170,10 +170,10 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
 
 <header class="hero-full" id="top">
   <!-- Full-canvas loops. Drop MP4s into /video with these names; until then the poster images show. -->
-  <video class="hero-media active" muted loop playsinline preload="auto" poster="img/bulb-party.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline preload="none" poster="img/inflated-text.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline preload="none" poster="img/slice-loop.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
-  <video class="hero-media" muted loop playsinline preload="none" poster="img/dragon-ring.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
+  <video class="hero-media active" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/bulb-party.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/inflated-text.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/slice-loop.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" poster="img/dragon-ring.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
   <div class="hero-shade"></div>
   <div class="hero-text wrap">
     <div class="eyebrow">Portfolio 2026</div>
@@ -440,7 +440,12 @@ const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
 const cap=document.getElementById('heroCap');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let i=0;
+media.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');});
 const play=v=>{v.preload='auto';const p=v.play();if(p)p.catch(()=>{});};
+// iOS Low Power Mode blocks autoplay; start on the first touch or scroll instead.
+const kick=()=>{play(media[i]);};
+['touchstart','pointerdown','scroll'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)play(media[i]);});
 if(!reduce){
   play(media[0]);
   setInterval(()=>{
