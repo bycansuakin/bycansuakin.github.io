@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cansu Akın — Product Designer</title>
+<meta name="description" content="Cansu Akın, product designer working across digital and physical products. Portfolio 2026.">
+<meta property="og:title" content="Cansu Akın — Product Designer">
+<meta property="og:description" content="I design the space between software and hardware.">
+<meta property="og:image" content="img/taglio-hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235b6b35'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23efede7' text-anchor='middle'%3Eca%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efede7; --card:#f6f5f1; --ink:#1d1d1b; --muted:#6f6e69; --line:#d9d6cd;
+  --olive:#5b6b35; --dark:#1f1f1c;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+em{font-style:italic;color:var(--olive)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:14px var(--pad);background:rgba(239,237,231,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--olive);color:var(--bg);
+  font:italic 17px/1 var(--serif);text-decoration:none}
+.nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;font-size:13px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+
+.wrap{padding:0 var(--pad)}
+.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(40px,8vw,110px);padding-bottom:clamp(60px,9vw,130px)}
+.hero h1{font-size:clamp(56px,9vw,128px);margin:14px 0 18px}
+.hero p.lead{font:italic clamp(22px,2.4vw,30px)/1.2 var(--serif);color:var(--olive);max-width:16ch}
+.hero .links{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;
+  font-size:13px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.collage img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+
+/* full-canvas hero */
+.hero-full{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--dark);color:#f3f1ea}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-media.active{opacity:1}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
+.hero-text{position:absolute;left:0;right:0;bottom:clamp(60px,10vh,120px)}
+.hero-text .eyebrow{color:#d6deb8}
+.hero-text h1{font-size:clamp(64px,12vw,176px);margin:10px 0 12px}
+.hero-text .lead{font:italic clamp(22px,2.4vw,32px)/1.2 var(--serif);max-width:20ch;color:#f3f1ea}
+.hero-text .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.btn.light{border-color:#f3f1ea;color:#f3f1ea}
+.btn.light:hover{background:#f3f1ea;color:var(--ink)}
+.hero-caption{position:absolute;right:0;bottom:22px;text-align:right;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.75)}
+.nav.on-hero:not(.scrolled){background:transparent;backdrop-filter:none}
+.nav.on-hero:not(.scrolled) a:not(.mark){color:rgba(243,241,234,.85)}
+
+/* about */
+section{scroll-margin-top:70px}
+.about{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(28px,4vw,64px);padding-top:clamp(50px,7vw,100px);padding-bottom:clamp(50px,7vw,100px);border-top:1px solid var(--line)}
+.about h2{font-size:clamp(38px,4.4vw,60px);margin:14px 0 24px}
+.about p{color:#3c3b37;max-width:56ch;margin-bottom:14px}
+.list{list-style:none;margin-top:14px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li span{color:var(--muted);font-size:13px;white-space:nowrap}
+.list a{text-decoration:none}
+.list a:hover{color:var(--olive)}
+.exp li{display:block}
+.exp b{font-weight:500;display:block}
+.tools{margin-top:30px;font-size:13px;color:var(--muted)}
+
+/* projects */
+.project{padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(20px,3vw,40px);border-top:1px solid var(--line)}
+.phead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.phead h2{font-size:clamp(44px,6vw,84px);margin-top:12px}
+.phead p{color:#3c3b37;max-width:58ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);border:1px solid var(--olive);border-radius:999px;padding:6px 10px}
+.grid{display:grid;gap:12px}
+.g-main{grid-template-columns:2fr 1fr}
+.g-2{grid-template-columns:1fr 1fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+figure img{border-radius:4px;background:#e4e1d9}
+figure.cover img{height:100%;object-fit:cover}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink);font-weight:500}
+.sq img{aspect-ratio:1;object-fit:cover}
+.r43 img{aspect-ratio:4/3;object-fit:cover}
+
+/* confidential cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border-radius:8px;padding:clamp(22px,3vw,40px)}
+.card h3{font-size:clamp(28px,2.8vw,38px);margin:16px 0 6px}
+.card .meta{color:var(--muted);font-size:14px}
+.card img{margin:26px 0;max-width:460px}
+.card ul{padding-left:18px;color:#3c3b37}
+.card li{margin:6px 0}
+
+/* zubaz */
+.zubaz{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.zubaz h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:28px;max-width:20ch}
+.facts{list-style:none;max-width:520px}
+.facts li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.facts li span{color:var(--muted);display:inline-block;width:82px}
+.markbox{background:var(--card);border-radius:8px;padding:30px;display:grid;place-items:center}
+.markbox img{max-width:240px}
+
+/* findings */
+.findings{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.findings .n{font:clamp(26px,2.4vw,34px)/1 var(--serif);color:var(--olive)}
+.findings h4{font-weight:500;font-size:14px;margin:8px 0 14px;min-height:2.8em}
+.findings p{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* dark section */
+.dark{background:var(--dark);color:#ecebe6;border-top:none;margin-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+.dark .eyebrow,.dark em{color:#a9b77d}
+.dark p{color:#bdbcb5}
+.dark figcaption{color:#8d8c86}
+.dark figcaption b{color:#ecebe6}
+.dark + .project{border-top:none}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);padding-top:clamp(70px,10vw,140px);padding-bottom:clamp(70px,10vw,140px);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(60px,9vw,128px)}
+.contact .lead{font:italic clamp(20px,2vw,26px)/1.3 var(--serif);color:var(--olive);margin-top:12px}
+.contact .list li{font-size:16px;padding:16px 0}
+footer{display:flex;justify-content:space-between;padding:22px var(--pad);border-top:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+@media (max-width:860px){
+  .nav ul li.hide-s{display:none}
+  .hero,.about,.phead,.cards,.zubaz,.contact,.g-main{grid-template-columns:1fr}
+  .g-3,.g-4,.findings{grid-template-columns:1fr 1fr}
+  .phead{align-items:start}
+}
+@media (max-width:520px){
+  .g-2.keep2{grid-template-columns:1fr 1fr}
+  .g-2:not(.keep2),.findings{grid-template-columns:1fr}
+  .findings h4{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Cansu Akın, home">ca</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li class="hide-s"><a href="#about">About</a></li>
+    <li><a href="Cansu_Akin_Portfolio.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero-full" id="top">
+  <!-- Full-canvas loops. Drop MP4s into /video with these names; until then the poster images show. -->
+  <video class="hero-media active" muted loop playsinline preload="auto" poster="img/bulb-party.jpg"><source src="video/bulb-party.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline preload="none" poster="img/inflated-text.jpg"><source src="video/inflated-text.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline preload="none" poster="img/slice-loop.jpg"><source src="video/slice-loop.mp4" type="video/mp4"></video>
+  <video class="hero-media" muted loop playsinline preload="none" poster="img/dragon-ring.jpg"><source src="video/dragon-ring.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-text wrap">
+    <div class="eyebrow">Portfolio 2026</div>
+    <h1>Cansu Akın</h1>
+    <p class="lead">Product designer working across digital and physical products</p>
+    <div class="links">
+      <a class="btn solid" href="#work">See the work ↓</a>
+      <a class="btn light" href="mailto:cansuakin94@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="hero-caption wrap"><span id="heroCap">Bulb Party</span> · Cinema 4D loop</div>
+</header>
+
+<section class="wrap about" id="about">
+  <div>
+    <div class="eyebrow">About</div>
+    <h2>I design the space <em>between software and hardware.</em></h2>
+    <p>I'm a product designer with an industrial design background. At TÜBİTAK BİLGEM I'm the sole designer on an enterprise network and device management platform, and I design rugged device enclosures with the mechanical engineering team.</p>
+    <p>Before that I designed science-center exhibits for children at Renko and retouched product imagery for Beko and Grundig in an international team. At METU, my studio concept for BSH was acquired by the company.</p>
+  </div>
+  <div>
+    <div class="eyebrow">Experience</div>
+    <ul class="list exp">
+      <li><b>TÜBİTAK BİLGEM</b><span>Product Designer · 2025–now</span></li>
+      <li><b>Beko Corporate</b><span>Graphic Designer, Image Studio · 2020–22</span></li>
+      <li><b>Renko / Rentech</b><span>Product &amp; Exhibition Designer · 2017–19</span></li>
+      <li><b>METU</b><span>Industrial Design (BID) · 2012–17</span></li>
+    </ul>
+    <p class="tools"><span class="eyebrow">Tools</span><br>Figma · Storybook · HTML &amp; CSS · Miro · Rhino · KeyShot · Cinema 4D · 3ds Max · Photoshop · Illustrator</p>
+  </div>
+  <div id="work">
+    <div class="eyebrow">Selected work</div>
+    <ul class="list">
+      <li><a href="#current">Current work, under NDA</a><span>01</span></li>
+      <li><a href="#renko">Science-center exhibits</a><span>02</span></li>
+      <li><a href="#synchronicity">Synchronicity</a><span>03</span></li>
+      <li><a href="#zubaz">Zubaz</a><span>04</span></li>
+      <li><a href="#taglio">Taglio</a><span>05</span></li>
+      <li><a href="#compathion">Compathion</a><span>06</span></li>
+      <li><a href="#form">Form and rendering</a><span>07</span></li>
+      <li><a href="#sketching">Sketching</a><span>08</span></li>
+      <li><a href="#motion">Motion loops</a><span>09</span></li>
+      <li><a href="#wabi-sabi">Wabi-sabi installation</a><span>10</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 current -->
+<section class="wrap project" id="current">
+  <div class="phead">
+    <div><div class="eyebrow">01 · Current work at TÜBİTAK BİLGEM</div><h2>Shown <em>without screens</em></h2></div>
+    <p>Both projects are confidential. This page shows my role and process only; I'm happy to walk through decisions and trade-offs in an interview.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <span class="tag">Confidential</span>
+      <h3>Network &amp; device management platform</h3>
+      <div class="meta">Sole product designer · 2025–now</div>
+      <img src="img/diagram-platform.png" alt="Design system layers: tokens, components, patterns and flows, product screens, with a test and refine loop">
+      <ul>
+        <li>Research, flows, UI and a design system documented in Storybook</li>
+        <li>Built an in-product usability testing mode with task flows and event tracking</li>
+        <li>Design QA with developers every sprint; ran retrospectives</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="tag">Confidential</span>
+      <h3>Rugged outdoor device enclosures</h3>
+      <div class="meta">Industrial designer, with mechanical engineering · 2025–now</div>
+      <img src="img/diagram-enclosure.png" alt="Exploded diagram of a housing and its mount">
+      <ul>
+        <li>Housing and mounting parts for high-security outdoor devices</li>
+        <li>Part-selection criteria: compatibility, sourcing, obsolescence</li>
+        <li>3D models, technical drawings and manufacturing specs</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 02 renko -->
+<section class="wrap project" id="renko">
+  <div class="phead">
+    <div><div class="eyebrow">02 · Renko, 2017–2019</div><h2>Science-center <em>exhibits</em></h2>
+      <div class="tags"><span class="tag">Exhibition</span><span class="tag">Product</span><span class="tag">Sole designer</span></div></div>
+    <p>As the sole designer, I took interactive exhibits for children from competitor research and play scenarios to final design, exhibition spaces and catalogs.</p>
+  </div>
+  <div class="grid g-main">
+    <figure class="cover"><img src="img/renko-wall.jpg" alt="Microscope and insects wall" loading="lazy"><figcaption><b>Microscope and insects wall</b> · exhibit visualization</figcaption></figure>
+    <div>
+      <div class="sub">
+        <figure class="sq"><img src="img/renko-kiosk.jpg" alt="Magnetism kiosk" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-2.jpg" alt="Exhibit concept" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-3.jpg" alt="Optical table" loading="lazy"></figure>
+        <figure class="sq"><img src="img/renko-4.jpg" alt="Dynamo cycling exhibit" loading="lazy"></figure>
+      </div>
+      <figcaption><b>Magnetism kiosk, optical table</b>, electricity with a piston, dynamo cycling</figcaption>
+    </div>
+  </div>
+</section>
+
+<!-- 03 synchronicity -->
+<section class="wrap project" id="synchronicity">
+  <div class="phead">
+    <div><div class="eyebrow">03 · Graduation project, 2017</div><h2>Synchronicity</h2>
+      <div class="tags"><span class="tag">Play</span><span class="tag">Interaction</span><span class="tag">Prototype</span></div></div>
+    <p>Playground equipment that turns music and movement into active play, with Park Kent Mobilyaları. I prototyped it as a 3D-printed scale model and simulated the interaction live on a Novation Launchpad.</p>
+  </div>
+  <figure><img src="img/synchronicity.jpg" alt="Children playing around the Synchronicity playground equipment" loading="lazy"><figcaption><b>Concept visualization</b></figcaption></figure>
+</section>
+
+<!-- 04 zubaz -->
+<section class="wrap project" id="zubaz">
+  <div class="phead">
+    <div><div class="eyebrow">04 · Briefed by BSH Home Appliances, 2016</div><h2>Zubaz</h2></div>
+    <p>A non-electric laundry solution for emerging markets, designed in a METU studio briefed by BSH and developed together with a mechanical engineer.</p>
+  </div>
+  <div class="zubaz">
+    <div>
+      <h3>My concept was selected, and <em>BSH acquired its design rights.</em></h3>
+      <ul class="facts">
+        <li><span>Brief</span>Laundry without electricity, for emerging markets</li>
+        <li><span>Outcome</span>Design rights acquired by BSH</li>
+        <li><span>Details</span>Confidential, so the concept is not shown</li>
+      </ul>
+    </div>
+    <div class="markbox"><img src="img/zubaz-mark.png" alt="Abstract mark: water inside a circle"><span class="tag" style="margin-top:18px">Confidential</span></div>
+  </div>
+</section>
+
+<!-- 05 taglio -->
+<section class="wrap project" id="taglio">
+  <div class="phead">
+    <div><div class="eyebrow">05 · With Anadolu Isuzu, 2016</div><h2>Taglio</h2>
+      <div class="tags"><span class="tag">Service design</span><span class="tag">Mobility</span><span class="tag">Team of four</span></div></div>
+    <p>An autonomous electric shuttle service for university campuses. We mapped how people board, ride and get off, then designed the service and the shuttle's interaction with passengers around it.</p>
+  </div>
+  <div class="grid g-main">
+    <figure class="cover"><img src="img/taglio-shuttle.jpg" alt="Taglio shuttle exterior visualization" loading="lazy"><figcaption><b>Shuttle concept</b> · exterior visualization</figcaption></figure>
+    <div>
+      <div class="sub">
+        <figure class="r43"><img src="img/taglio-ctx1.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx2.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx3.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx4.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx5.jpg" alt="Campus context" loading="lazy"></figure>
+        <figure class="r43"><img src="img/taglio-ctx6.jpg" alt="Campus context" loading="lazy"></figure>
+      </div>
+      <figcaption><b>Context research</b> · campus paths, stops and queues</figcaption>
+    </div>
+  </div>
+
+  <div class="phead" style="margin-top:clamp(50px,7vw,90px)">
+    <div><div class="eyebrow">From findings</div><h2 style="font-size:clamp(36px,4.4vw,60px)">From findings <em>to features</em></h2></div>
+    <p>Each research finding became a feature of the service and the shuttle, tested through a storyboard of the full ride.</p>
+  </div>
+  <div class="findings">
+    <div><div class="n">01</div><h4>Route information is hard to get</h4><figure class="r43"><img src="img/taglio-f1.jpg" alt="Station display" loading="lazy"></figure><p>Riders check the shuttle's location and arrival time at the station display or in the app.</p></div>
+    <div><div class="n">02</div><h4>Riders get no feedback from a driverless shuttle</h4><figure class="r43"><img src="img/taglio-f2.jpg" alt="Door LEDs" loading="lazy"></figure><p>LEDs turn green when the doors open, so riders know when to board.</p></div>
+    <div><div class="n">03</div><h4>Bags and models are hard to store on board</h4><figure class="r43"><img src="img/taglio-f3.jpg" alt="Window poles" loading="lazy"></figure><p>Poles by the windows hold belongings and charge phones for standing riders.</p></div>
+    <div><div class="n">04</div><h4>Adults are uncomfortable in crowds</h4><figure class="r43"><img src="img/taglio-f4.jpg" alt="Middle pole" loading="lazy"></figure><p>When it is crowded, a middle pole supports standing riders.</p></div>
+  </div>
+</section>
+
+<!-- 06 compathion -->
+<section class="wrap project" id="compathion">
+  <div class="phead">
+    <div><div class="eyebrow">06 · With Moonlight, 2016</div><h2>Compathion</h2>
+      <div class="tags"><span class="tag">Lighting</span><span class="tag">Connected product</span><span class="tag">Team of five</span></div></div>
+    <p>An outdoor lighting family of pole tops, bollards and in-ground lights. Runners and cyclists connect through an app, and light follows them along the path in their own color.</p>
+  </div>
+  <div class="grid g-3">
+    <figure><img src="img/compathion-family.jpg" alt="Lighting product family" loading="lazy"><figcaption><b>Product family</b> · pole top, bollard, in-ground</figcaption></figure>
+    <figure><img src="img/compathion-scenarios.jpg" alt="Use scenarios storyboard" loading="lazy"><figcaption><b>Scenarios</b> · daily, team, stand-by</figcaption></figure>
+    <figure><img src="img/compathion-mockups.jpg" alt="Scale model and prototypes" loading="lazy"><figcaption><b>Mock-ups</b> · scale model and prototypes</figcaption></figure>
+  </div>
+</section>
+
+<!-- 07 form -->
+<section class="wrap project" id="form">
+  <div class="phead">
+    <div><div class="eyebrow">07 · Form and rendering</div><h2>Details at <em>product scale</em></h2></div>
+    <p>Product concepts and visualizations from my studio years.</p>
+  </div>
+  <div class="grid g-main">
+    <figure class="cover"><img src="img/bunba.jpg" alt="Bunba bathroom tap" loading="lazy"><figcaption><b>Bunba</b> · bathroom tap inspired by lucky bamboo, visualization</figcaption></figure>
+    <div class="sub">
+      <figure class="r43"><img src="img/bosch-drill.jpg" alt="Bosch drill render" loading="lazy"><figcaption><b>Bosch drill</b> · render</figcaption></figure>
+      <figure class="r43"><img src="img/headphones.jpg" alt="Headphones material study" loading="lazy"><figcaption><b>Headphones</b> · materials</figcaption></figure>
+      <figure class="r43"><img src="img/glove-fit.jpg" alt="Glove Fit" loading="lazy"><figcaption><b>Glove Fit</b> · with LAV</figcaption></figure>
+      <figure class="r43"><img src="img/cuboctahedron.jpg" alt="Cuboctahedron bottle" loading="lazy"><figcaption><b>Cuboctahedron</b> · bottle</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 sketching -->
+<section class="wrap project" id="sketching">
+  <div class="phead">
+    <div><div class="eyebrow">08 · Sketching</div><h2>Thinking <em>by hand</em></h2></div>
+    <p>Observational pencil studies of everyday products.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:3fr 1.3fr 1fr;align-items:end">
+    <figure><img src="img/sketch-products.jpg" alt="Pencil product studies" loading="lazy"><figcaption><b>Product studies</b> · pencil</figcaption></figure>
+    <figure><img src="img/sketch-wagenfeld.jpg" alt="Wagenfeld lamp sketch" loading="lazy"><figcaption><b>Wagenfeld lamp</b></figcaption></figure>
+    <figure><img src="img/sketch-lava.jpg" alt="Lava lamp sketch" loading="lazy"><figcaption><b>Lava lamp</b></figcaption></figure>
+  </div>
+</section>
+
+<!-- 09 motion -->
+<section class="wrap project dark" id="motion">
+  <div class="phead">
+    <div><div class="eyebrow">09 · Personal work</div><h2>Motion <em>loops</em></h2></div>
+    <div>
+      <p>Oddly satisfying loops and material studies in Cinema 4D, several driven with Xpresso. A practice in timing, rhythm and procedural motion.</p>
+      <div class="tags"><a class="btn" style="border-color:#ecebe6;margin-top:10px" href="https://www.behance.net/cansuakin583b" target="_blank" rel="noopener">Watch them play on Behance ↗</a></div>
+    </div>
+  </div>
+  <div class="grid g-4">
+    <figure class="r43"><img src="img/bulb-party.jpg" alt="Bulb Party" loading="lazy"><figcaption><b>Bulb Party</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/inflated-text.jpg" alt="Inflated Text" loading="lazy"><figcaption><b>Inflated Text</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/slice-loop.jpg" alt="Slice Loop" loading="lazy"><figcaption><b>Slice Loop</b> · animation</figcaption></figure>
+    <figure class="r43"><img src="img/dragon-ring.jpg" alt="Dragon Skin Ring" loading="lazy"><figcaption><b>Dragon Skin Ring</b></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 wabi-sabi -->
+<section class="wrap project" id="wabi-sabi">
+  <div class="phead">
+    <div><div class="eyebrow">10 · Bilkent University, 2019</div><h2>Wabi-sabi</h2>
+      <p style="font:italic 22px/1.3 var(--serif);color:var(--olive);margin-top:10px">An interactive audiovisual installation you play by touch.</p></div>
+    <p>A self-directed piece for the year-end exhibition of the MFA in Media and Design. Visitors reach into a raw, cave-like surface, and the visuals and sound on the screen shift under their hands.</p>
+  </div>
+  <div class="grid g-3">
+    <figure><img src="img/wabi-1.jpg" alt="Installation still" loading="lazy"></figure>
+    <figure><img src="img/wabi-2.jpg" alt="Installation still" loading="lazy"></figure>
+    <figure><img src="img/wabi-3.jpg" alt="Installation still" loading="lazy"></figure>
+  </div>
+  <figcaption><b>Playing the surface</b> · stills from the installation video</figcaption>
+</section>
+
+<section class="wrap contact" id="contact">
+  <div>
+    <h2>Thank you.</h2>
+    <p class="lead">Let's talk about what you're building.</p>
+  </div>
+  <ul class="list">
+    <li><a href="mailto:cansuakin94@gmail.com">cansuakin94@gmail.com</a><span>Email</span></li>
+    <li><a href="https://www.linkedin.com/in/cansuakin" target="_blank" rel="noopener">linkedin.com/in/cansuakin ↗</a><span>LinkedIn</span></li>
+    <li><a href="https://www.behance.net/cansuakin583b" target="_blank" rel="noopener">behance.net/cansuakin583b ↗</a><span>Behance</span></li>
+    <li><a href="Cansu_Akin_Portfolio.pdf" target="_blank" rel="noopener">Portfolio as PDF ↓</a><span>PDF</span></li>
+  </ul>
+</section>
+
+<footer><span>Cansu Akın — Portfolio 2026</span><a href="#top" style="text-decoration:none">Back to top ↑</a></footer>
+
+<script>
+const nav=document.getElementById('nav');
+nav.classList.add('on-hero');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>innerHeight-80);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Hero: cycle through the loops every 7s. Works with videos or, until they're added, the poster images.
+const media=[...document.querySelectorAll('.hero-media')];
+const names=['Bulb Party','Inflated Text','Slice Loop','Dragon Skin Ring'];
+const cap=document.getElementById('heroCap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0;
+const play=v=>{v.preload='auto';const p=v.play();if(p)p.catch(()=>{});};
+if(!reduce){
+  play(media[0]);
+  setInterval(()=>{
+    const prev=media[i]; i=(i+1)%media.length; const next=media[i];
+    play(next); next.classList.add('active'); prev.classList.remove('active');
+    setTimeout(()=>prev.pause(),1300);
+    cap.textContent=names[i];
+  },7000);
+}
+</script>
+</body>
+</html>
