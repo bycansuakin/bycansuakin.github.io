@@ -9,13 +9,13 @@
 <meta property="og:title" content="Cansu Akın — Product Designer">
 <meta property="og:description" content="I design the space between software and hardware.">
 <meta property="og:image" content="img/taglio-hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233d3fb8'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23f0eee9' text-anchor='middle'%3Eca%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233d3fb8'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%237dffa0' text-anchor='middle'%3Eca%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f0eee9; /* Pantone 2026 Cloud Dancer (approx.) */ --card:#f8f7f4; --ink:#1d1d1b; --muted:#6f6e69; --line:#d9d6cd;
+  --bg:#f0eee9; /* Pantone 2026 Cloud Dancer (approx.) */ --card:#f6f5f1; --ink:#1d1d1b; --muted:#6f6e69; --line:#d9d6cd;
   --olive:#3d3fb8; /* accent: WGSN x Coloro 2027 'Luminous Blue' (approx.) */ --lilac:#c9c8f6; --dark:#1f1f1c;
   --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);
@@ -34,8 +34,11 @@ em{font-style:italic;color:var(--olive)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:calc(14px + env(safe-area-inset-top)) !important;display:flex;justify-content:space-between;align-items:center;
   padding:14px var(--pad);background:rgba(239,237,231,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-color:var(--line)}
-.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--olive);color:var(--bg);
-  font:italic 17px/1 var(--serif);text-decoration:none}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--olive);
+  color:#7dffa0;font:italic 20px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;
+  padding:0 1px 4px 0;   /* optical centring: italic lowercase sits low and leans right */
+  text-shadow:0 0 3px rgba(125,255,160,.6),0 0 10px rgba(64,220,120,.35)}  /* Twin Peaks title glow */
+.nav a.mark,.nav a.mark:hover{color:#7dffa0}
 .nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;font-size:13px}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
@@ -249,7 +252,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <span class="tag">Confidential</span>
       <h3>Network &amp; device management platform</h3>
       <div class="meta">Sole product designer · 2025–now</div>
-      <img src="img/diagram-platform.png" alt="Design system layers: tokens, components, patterns and flows, product screens, with a test and refine loop">
+      <img src="img/diagram-platform-2.png" alt="Design system layers: tokens, components, patterns and flows, product screens, with a test and refine loop">
       <ul>
         <li>Research, flows, UI and a design system documented in Storybook</li>
         <li>Built an in-product usability testing mode with task flows and event tracking</li>
@@ -260,7 +263,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
       <span class="tag">Confidential</span>
       <h3>Rugged outdoor device enclosures</h3>
       <div class="meta">Industrial designer, with mechanical engineering · 2025–now</div>
-      <img src="img/diagram-enclosure.png" alt="Exploded diagram of a housing and its mount">
+      <img src="img/diagram-enclosure-2.png" alt="Exploded diagram of a housing and its mount">
       <ul>
         <li>Housing and mounting parts for high-security outdoor devices</li>
         <li>Part-selection criteria: compatibility, sourcing, obsolescence</li>
@@ -316,7 +319,7 @@ footer{display:flex;justify-content:space-between;padding:22px var(--pad);border
         <li><span>Details</span>Confidential, so the concept is not shown</li>
       </ul>
     </div>
-    <div class="markbox"><img src="img/zubaz-mark.png" alt="Abstract mark: water inside a circle"><span class="tag" style="margin-top:18px">Confidential</span></div>
+    <div class="markbox"><img src="img/zubaz-mark-2.png" alt="Abstract mark: water inside a circle"><span class="tag" style="margin-top:18px">Confidential</span></div>
   </div>
 </section>
 
